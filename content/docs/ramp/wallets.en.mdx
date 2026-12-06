@@ -1,0 +1,47 @@
+---
+title: For wallets (SEP-24)
+description: Any SEP-24 compatible wallet can use Ramp with no extra code.
+---
+
+Ramp is a standard Stellar anchor. Point your wallet at its domain:
+
+| | URL |
+| --- | --- |
+| SEP-1 | `https://lendara-monorepo-fixh.vercel.app/.well-known/stellar.toml` |
+| SEP-10 | `https://lendaraweb-production.up.railway.app/auth` |
+| SEP-24 | `https://lendaraweb-production.up.railway.app/sep24` |
+
+## Flow
+
+<Steps>
+<Step>
+### Read stellar.toml
+It has the endpoints, the signing key and the USDC issuer.
+</Step>
+<Step>
+### Authenticate with SEP-10
+`GET /auth?account=G…`, sign the challenge and send it with `POST /auth`. The JWT lasts 24 h.
+</Step>
+<Step>
+### Start a deposit
+`POST /sep24/transactions/deposit/interactive` with `asset_code=USDC`.
+</Step>
+<Step>
+### Open the interactive URL
+In a popup or iframe. The widget posts `{ transaction }` on every status change.
+</Step>
+<Step>
+### Poll the status
+`GET /sep24/transaction?id=…` until `completed`.
+</Step>
+</Steps>
+
+## Try it with SDF's Demo Wallet
+
+1. Open [demo-wallet.stellar.org](https://demo-wallet.stellar.org) and create or import a testnet account.
+2. Add the `USDC` asset with the domain `lendara-monorepo-fixh.vercel.app`.
+3. Add the trustline, choose "SEP-24 deposit" and complete the widget with a [test card](./test-cards.mdx).
+
+<Callout title="Sandbox limits">
+Deposits only: no withdrawals yet. `amount` is a prefill; the user confirms it in the widget. Memos are accepted (`text`, `id`, `hash`).
+</Callout>

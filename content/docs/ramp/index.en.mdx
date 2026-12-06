@@ -1,0 +1,41 @@
+---
+title: Lendara Ramp
+description: Local currency to USDC, inside your app. Everything runs on Stellar testnet, with no real money.
+---
+
+Your users pay in their local currency (CRC, ARS or CLP) and receive USDC in their Stellar wallet. This sandbox runs the whole flow on **Stellar testnet** with simulated fiat payments: you integrate and test every path without moving real money.
+
+## Two ways to integrate
+
+| You are… | You use | Authentication |
+| --- | --- | --- |
+| An app or dApp | `@lendara/ramp` on your server and `@lendara/widget` in the browser | Project API key |
+| A Stellar wallet | The anchor endpoints: SEP-1, SEP-10 and SEP-24 | SEP-10 (JWT) |
+
+Both share the same transactions and the same statuses.
+
+## How a deposit works
+
+<Steps>
+<Step>
+### Your server creates a session
+For the user's Stellar account. It gets back a single-use URL.
+</Step>
+<Step>
+### The widget opens in your app
+The user picks currency and amount and sees the quote.
+</Step>
+<Step>
+### The user pays
+In the sandbox, with a [test card](./test-cards.mdx).
+</Step>
+<Step>
+### Ramp sends USDC
+To the user's wallet. Your app gets the final status with the hash.
+</Step>
+</Steps>
+
+<Cards>
+  <Card title="Before you start" href="/en/ramp/before-you-start" description="The user's account must accept the test USDC." />
+  <Card title="Quickstart" href="/en/ramp/quickstart" description="From zero to USDC on testnet in five minutes." />
+</Cards>

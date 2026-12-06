@@ -1,0 +1,62 @@
+---
+title: API y SDK
+description: Cliente de servidor (@lendara/ramp) y endpoints REST para integradores.
+---
+
+```bash
+npm i @lendara/ramp
+```
+
+## Cliente
+
+```ts
+import { LendaraRamp, LendaraError } from "@lendara/ramp";
+
+const lendara = new LendaraRamp({ apiKey: process.env.LENDARA_API_KEY! });
+
+const session = await lendara.createSession({ account: "G...", fiat_currency: "CLP", amount: "25000" });
+const tx = await lendara.getTransaction(session.id);
+const { data, next_cursor } = await lendara.listTransactions({ limit: 20 });
+const project = await lendara.getProject();
+```
+
+Los errores de la API lanzan `LendaraError` con `status` y `message`. Los tipos de cada request y response salen del contrato OpenAPI.
+
+## Endpoints REST
+
+URL base: `https://lendaraweb-production.up.railway.app`. Autenticación: `Authorization: Bearer lnd_test_…`.
+
+| Endpoint | Descripción |
+| --- | --- |
+| `POST /v1/projects` | Crea un proyecto y devuelve su API key una sola vez. Sin autenticación. |
+| `GET /v1/project` | El proyecto de la API key. |
+| `POST /v1/sessions` | Crea un depósito en `incomplete` y devuelve `{ id, url, expires_at }`. |
+| `GET /v1/transactions` | Transacciones del proyecto, las más nuevas primero. `limit` (1–100) y `cursor`. |
+| `GET /v1/transactions/{id}` | Una transacción (esquema de SEP-24). |
+
+```bash title="curl"
+curl -X POST https://lendaraweb-production.up.railway.app/v1/sessions \
+  -H "Authorization: Bearer $LENDARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"account":"G...","fiat_currency":"CRC","amount":"25000"}'
+```
+
+## Errores
+
+Los errores devuelven JSON `{ "error": "…" }`.
+
+| Código | Cuándo |
+| --- | --- |
+| `400` | Request inválido. |
+| `401` | API key faltante o inválida. |
+| `404` | No encontrado, también para transacciones de otros proyectos. |
+| `429` | Demasiadas solicitudes; respeta `Retry-After`. |
+
+<Callout title="Webhooks">
+Todavía no están disponibles en el sandbox. Usa los callbacks del widget en el navegador y `GET /v1/transactions/{id}` en tu servidor para confirmar el estado final.
+</Callout>
+
+<Cards>
+  <Card title="Referencia de la API /v1" href="/es/ramp/api/lendara-api" description="Cada endpoint con sus parámetros, cuerpos y respuestas, generada desde el contrato OpenAPI." />
+  <Card title="Endpoints para wallets" href="/es/ramp/api/sep-24" description="SEP-24, SEP-10 y SEP-1." />
+</Cards>

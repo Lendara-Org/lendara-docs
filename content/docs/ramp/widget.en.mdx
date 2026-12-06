@@ -1,0 +1,52 @@
+---
+title: Widget
+description: Open the Ramp checkout over your page and follow the deposit with callbacks.
+---
+
+```bash
+npm i @lendara/widget
+```
+
+## Lendara.open(options)
+
+```ts
+import { Lendara } from "@lendara/widget";
+
+const widget = Lendara.open({
+  url,                     // from POST /v1/sessions
+  mode: "modal",
+  onStatus: (tx) => console.log(tx.status),
+  onComplete: (tx) => showReceipt(tx),
+  onError: (err) => showError(err.message),
+  onClose: () => refreshBalance(),
+});
+
+// later
+widget.close();
+```
+
+| Option | Type | Description |
+| --- | --- | --- |
+| `url` | `string` | Session URL from `POST /v1/sessions` (or a SEP-24 interactive URL). Required. |
+| `mode` | `"modal" \| "popup"` | `modal` (default) shows an iframe over your page; `popup` opens a window. |
+| `onStatus` | `(tx) => void` | Every status change. |
+| `onComplete` | `(tx) => void` | The USDC reached the account. |
+| `onError` | `(err) => void` | The deposit failed (`err.transaction`) or the browser blocked the popup. |
+| `onClose` | `() => void` | The user closed the widget, or you called `close()`. |
+
+Returns `{ close() }`. Only one widget is open at a time. Add `&lang=es` or `&lang=en` to the URL to pick the language.
+
+## Security
+
+- The loader only accepts messages from the widget's origin **and** window.
+- The session URL token works once and expires after 15 minutes.
+- Card details never leave the browser.
+
+<Callout type="warn" title="Open the popup from a click">
+If `Lendara.open` with `mode: "popup"` doesn't run inside a user click, the browser may block the window and you get `onError`.
+</Callout>
+
+<Cards>
+  <Card title="Test cards" href="/en/ramp/test-cards" description="Force every status your callbacks receive." />
+  <Card title="API and SDK" href="/en/ramp/sdk" description="Confirm the final status from your server." />
+</Cards>

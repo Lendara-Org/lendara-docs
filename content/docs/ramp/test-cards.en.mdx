@@ -1,0 +1,38 @@
+---
+title: Test cards and statuses
+description: Force every outcome with a test card, like Stripe's test mode.
+---
+
+Use any future date and any 3-digit CVC. Real cards are rejected, and card details never leave the browser: the widget only sends the scenario.
+
+| Card | Scenario | Outcome |
+| --- | --- | --- |
+| `4242 4242 4242 4242` | `approved` | USDC sent → `completed` |
+| `4000 0000 0000 0002` | `kyc_rejected` | `error`, nothing charged |
+| `4000 0000 0000 9995` | `payment_not_received` | `expired` |
+| `4000 0000 0000 0077` | `delayed` | 30 s in `pending_anchor`, then `completed` |
+
+## Statuses
+
+```text
+incomplete → pending_user_transfer_start → pending_anchor → pending_stellar → completed
+                          ↘ expired                ↘ pending_trust
+any status → error
+```
+
+| Status | Meaning |
+| --- | --- |
+| `incomplete` | Session created; the user hasn't confirmed the amount. |
+| `pending_user_transfer_start` | Amount confirmed; waiting for the (simulated) payment. |
+| `pending_anchor` | Payment received; Ramp prepares the USDC transfer. |
+| `pending_trust` | The account doesn't accept USDC yet. Ramp retries for one hour. |
+| `pending_stellar` | USDC transaction sent to Stellar. |
+| `completed` | USDC delivered; `stellar_transaction_id` has the hash. |
+| `expired` | The payment never arrived. |
+| `error` | Something failed; check `message`. |
+
+## Rates, fee and limits
+
+- Fictitious rates per 1 USDC: CRC 510, ARS 1,000, CLP 950.
+- Flat fee: 0.50 USDC.
+- Each deposit: 1 to 10,000 USDC after the fee. Fiat amounts take up to 2 decimals.

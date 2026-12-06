@@ -1,0 +1,26 @@
+---
+title: Sandbox y producción
+description: Qué está simulado en el sandbox y cómo funcionaría el producto real.
+---
+
+## USDC de prueba
+
+El sandbox emite su propio activo de prueba llamado `USDC`. En Stellar un activo se identifica por su **código y su emisor**, así que este no es el USDC de Circle (ni de testnet ni de mainnet) y no tiene valor.
+
+| Campo | Valor |
+| --- | --- |
+| Código | `USDC` |
+| Emisor | `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5` |
+| Red | Stellar testnet |
+
+Para recibirlo, la cuenta necesita una trustline a este emisor exacto: mira [Antes de empezar](./before-you-start.mdx). Puedes verificar el activo en [Stellar Expert](https://stellar.expert/explorer/testnet/asset/USDC-GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5).
+
+## Qué está simulado
+
+- **Los pagos fiat.** No interviene ningún banco ni red de tarjetas: la tarjeta de prueba decide el resultado.
+- **Las tasas y la comisión.** Son fijas y ficticias.
+- **El KYC.** Se simula con la tarjeta de prueba de identidad rechazada.
+
+## En producción
+
+Lendara **no emitiría USDC**: solo Circle lo hace. Lendara recibiría moneda local por rieles de pago locales y entregaría USDC de Circle desde su propio inventario, cobrando una comisión. Eso requiere licencias y KYC real, que quedan fuera del sandbox.

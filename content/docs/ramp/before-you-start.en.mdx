@@ -1,0 +1,41 @@
+---
+title: Before you start
+description: The only thing that usually fails the first time is the trustline. Sort it out before the first deposit.
+---
+
+Ramp delivers USDC to a Stellar account. To receive it, that account must **exist on testnet** and **accept Lendara's test USDC** (a *trustline*).
+
+<Callout type="warn" title="There are many USDC on testnet">
+Each issuer is a different asset. The trustline must point to Lendara's exact issuer; a trustline to another USDC won't work.
+</Callout>
+
+| Field | Value |
+| --- | --- |
+| Code | `USDC` |
+| Issuer | `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5` |
+| Network | Stellar testnet (`Test SDF Network ; September 2015`) |
+
+## Prepare an account
+
+<Steps>
+<Step>
+### Create the account
+From your wallet in testnet mode, or with Friendbot:
+
+```bash
+curl "https://friendbot.stellar.org/?addr=G..."
+```
+</Step>
+<Step>
+### Add the trustline
+In your wallet, add the `USDC` asset with the issuer above. Any Stellar wallet that supports custom assets works.
+</Step>
+<Step>
+### Make the deposit
+Follow the [quickstart](./quickstart.mdx).
+</Step>
+</Steps>
+
+<Callout title="Forgot the trustline?">
+The deposit isn't lost: it stays in `pending_trust` and Ramp retries for one hour. If you add the trustline in that time, the transfer continues on its own.
+</Callout>
