@@ -1,0 +1,73 @@
+---
+title: Inicio rápido
+description: De cero a USDC en testnet en cinco minutos.
+---
+
+<Callout type="warn" title="La API key se queda en tu servidor">
+Da acceso completo a tu proyecto. Nunca la pongas en código del navegador: al navegador solo le envías la URL de la sesión.
+</Callout>
+
+<Steps>
+<Step>
+### Obtén una API key
+Abre el [dashboard](https://lendara-monorepo-fixh.vercel.app/dashboard) y crea un proyecto. Copia la key (`lnd_test_…`): se muestra una sola vez. Guárdala en tu servidor como `LENDARA_API_KEY`.
+</Step>
+<Step>
+### Instala
+
+```bash tab="npm"
+npm i @lendara/ramp @lendara/widget
+```
+
+```bash tab="pnpm"
+pnpm add @lendara/ramp @lendara/widget
+```
+</Step>
+<Step>
+### Crea una sesión en tu servidor
+
+```ts title="app/api/session/route.ts"
+import { LendaraRamp } from "@lendara/ramp";
+
+const lendara = new LendaraRamp({ apiKey: process.env.LENDARA_API_KEY! });
+
+export async function POST(req: Request) {
+  const { account, fiat_currency, amount } = await req.json();
+  const session = await lendara.createSession({
+    account,        // cuenta de Stellar del usuario (G...)
+    fiat_currency,  // opcional: "CRC", "ARS" o "CLP"
+    amount,         // opcional: prellena el widget, p. ej. "25000"
+  });
+  return Response.json({ url: session.url });
+}
+```
+</Step>
+<Step>
+### Abre el widget en el navegador
+
+```ts title="add-funds-button.ts"
+import { Lendara } from "@lendara/widget";
+
+const { url } = await fetch("/api/session", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ account, fiat_currency: "CRC", amount: "25000" }),
+}).then((r) => r.json());
+
+Lendara.open({
+  url: url + "&lang=es",
+  onComplete: (tx) => console.log("USDC enviados:", tx.stellar_transaction_id),
+  onError: (err) => console.error(err.message),
+});
+```
+</Step>
+<Step>
+### Paga con una tarjeta de prueba
+En el widget usa `4242 4242 4242 4242` con cualquier fecha futura y cualquier CVC. En segundos llegan los USDC y se dispara `onComplete`.
+</Step>
+</Steps>
+
+<Cards>
+  <Card title="Tarjetas de prueba" href="/es/ramp/test-cards" description="Fuerza cada resultado: aprobado, KYC rechazado, vencido, demorado." />
+  <Card title="¿No llegó?" href="/es/ramp/before-you-start" description="Revisa la trustline de la cuenta." />
+</Cards>

@@ -1,0 +1,73 @@
+---
+title: Quickstart
+description: From zero to USDC on testnet in five minutes.
+---
+
+<Callout type="warn" title="The API key stays on your server">
+It gives full access to your project. Never put it in browser code: the browser only gets the session URL.
+</Callout>
+
+<Steps>
+<Step>
+### Get an API key
+Open the [dashboard](https://lendara-monorepo-fixh.vercel.app/dashboard) and create a project. Copy the key (`lnd_test_…`): it's shown once. Store it on your server as `LENDARA_API_KEY`.
+</Step>
+<Step>
+### Install
+
+```bash tab="npm"
+npm i @lendara/ramp @lendara/widget
+```
+
+```bash tab="pnpm"
+pnpm add @lendara/ramp @lendara/widget
+```
+</Step>
+<Step>
+### Create a session on your server
+
+```ts title="app/api/session/route.ts"
+import { LendaraRamp } from "@lendara/ramp";
+
+const lendara = new LendaraRamp({ apiKey: process.env.LENDARA_API_KEY! });
+
+export async function POST(req: Request) {
+  const { account, fiat_currency, amount } = await req.json();
+  const session = await lendara.createSession({
+    account,        // the user's Stellar account (G...)
+    fiat_currency,  // optional: "CRC", "ARS" or "CLP"
+    amount,         // optional: prefills the widget, e.g. "25000"
+  });
+  return Response.json({ url: session.url });
+}
+```
+</Step>
+<Step>
+### Open the widget in the browser
+
+```ts title="add-funds-button.ts"
+import { Lendara } from "@lendara/widget";
+
+const { url } = await fetch("/api/session", {
+  method: "POST",
+  headers: { "Content-Type": "application/json" },
+  body: JSON.stringify({ account, fiat_currency: "CRC", amount: "25000" }),
+}).then((r) => r.json());
+
+Lendara.open({
+  url: url + "&lang=en",
+  onComplete: (tx) => console.log("USDC sent:", tx.stellar_transaction_id),
+  onError: (err) => console.error(err.message),
+});
+```
+</Step>
+<Step>
+### Pay with a test card
+In the widget, use `4242 4242 4242 4242` with any future date and any CVC. In a few seconds the USDC arrives and `onComplete` fires.
+</Step>
+</Steps>
+
+<Cards>
+  <Card title="Test cards" href="/en/ramp/test-cards" description="Force every outcome: approved, KYC rejected, expired, delayed." />
+  <Card title="Didn't arrive?" href="/en/ramp/before-you-start" description="Check the account's trustline." />
+</Cards>

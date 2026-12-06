@@ -1,0 +1,20 @@
+{
+  "title": "Ramp",
+  "description": "Local currency to USDC",
+  "root": true,
+  "pages": [
+    "---Get started---",
+    "index",
+    "before-you-start",
+    "quickstart",
+    "test-cards",
+    "---Guides---",
+    "widget",
+    "wallets",
+    "---Reference---",
+    "sdk",
+    "...api",
+    "---Concepts---",
+    "sandbox"
+  ]
+}

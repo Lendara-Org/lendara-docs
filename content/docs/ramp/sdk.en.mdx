@@ -1,0 +1,62 @@
+---
+title: API and SDK
+description: Server client (@lendara/ramp) and REST endpoints for integrators.
+---
+
+```bash
+npm i @lendara/ramp
+```
+
+## Client
+
+```ts
+import { LendaraRamp, LendaraError } from "@lendara/ramp";
+
+const lendara = new LendaraRamp({ apiKey: process.env.LENDARA_API_KEY! });
+
+const session = await lendara.createSession({ account: "G...", fiat_currency: "CLP", amount: "25000" });
+const tx = await lendara.getTransaction(session.id);
+const { data, next_cursor } = await lendara.listTransactions({ limit: 20 });
+const project = await lendara.getProject();
+```
+
+API errors throw `LendaraError` with `status` and `message`. Request and response types come from the OpenAPI contract.
+
+## REST endpoints
+
+Base URL: `https://lendaraweb-production.up.railway.app`. Authentication: `Authorization: Bearer lnd_test_…`.
+
+| Endpoint | Description |
+| --- | --- |
+| `POST /v1/projects` | Creates a project and returns its API key once. No authentication. |
+| `GET /v1/project` | The API key's project. |
+| `POST /v1/sessions` | Creates an `incomplete` deposit and returns `{ id, url, expires_at }`. |
+| `GET /v1/transactions` | The project's transactions, newest first. `limit` (1–100) and `cursor`. |
+| `GET /v1/transactions/{id}` | One transaction (SEP-24 schema). |
+
+```bash title="curl"
+curl -X POST https://lendaraweb-production.up.railway.app/v1/sessions \
+  -H "Authorization: Bearer $LENDARA_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"account":"G...","fiat_currency":"CRC","amount":"25000"}'
+```
+
+## Errors
+
+Errors return JSON `{ "error": "…" }`.
+
+| Code | When |
+| --- | --- |
+| `400` | Invalid request. |
+| `401` | Missing or invalid API key. |
+| `404` | Not found, also for other projects' transactions. |
+| `429` | Too many requests; respect `Retry-After`. |
+
+<Callout title="Webhooks">
+Not available in the sandbox yet. Use the widget callbacks in the browser and `GET /v1/transactions/{id}` on your server to confirm the final status.
+</Callout>
+
+<Cards>
+  <Card title="/v1 API reference" href="/en/ramp/api/lendara-api" description="Every endpoint with its parameters, bodies and responses, generated from the OpenAPI contract." />
+  <Card title="Wallet endpoints" href="/en/ramp/api/sep-24" description="SEP-24, SEP-10 and SEP-1." />
+</Cards>

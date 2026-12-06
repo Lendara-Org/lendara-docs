@@ -1,0 +1,38 @@
+---
+title: Tarjetas de prueba y estados
+description: Fuerza cada resultado con una tarjeta de prueba, como en el modo test de Stripe.
+---
+
+Usa cualquier fecha futura y cualquier CVC de 3 dígitos. Las tarjetas reales se rechazan, y los datos de la tarjeta nunca salen del navegador: el widget solo envía el escenario.
+
+| Tarjeta | Escenario | Resultado |
+| --- | --- | --- |
+| `4242 4242 4242 4242` | `approved` | USDC enviados → `completed` |
+| `4000 0000 0000 0002` | `kyc_rejected` | `error`, sin cobro |
+| `4000 0000 0000 9995` | `payment_not_received` | `expired` |
+| `4000 0000 0000 0077` | `delayed` | 30 s en `pending_anchor`, luego `completed` |
+
+## Estados
+
+```text
+incomplete → pending_user_transfer_start → pending_anchor → pending_stellar → completed
+                          ↘ expired                ↘ pending_trust
+cualquier estado → error
+```
+
+| Estado | Qué significa |
+| --- | --- |
+| `incomplete` | Sesión creada; el usuario no confirmó el monto. |
+| `pending_user_transfer_start` | Monto confirmado; esperando el pago (simulado). |
+| `pending_anchor` | Pago recibido; Ramp prepara el envío de USDC. |
+| `pending_trust` | La cuenta no acepta USDC todavía. Ramp reintenta durante una hora. |
+| `pending_stellar` | Transacción de USDC enviada a Stellar. |
+| `completed` | USDC entregados; `stellar_transaction_id` tiene el hash. |
+| `expired` | El pago nunca llegó. |
+| `error` | Algo falló; revisa `message`. |
+
+## Tasas, comisión y límites
+
+- Tasas ficticias por 1 USDC: CRC 510, ARS 1.000, CLP 950.
+- Comisión fija: 0,50 USDC.
+- Cada depósito: de 1 a 10.000 USDC después de la comisión. Los montos fiat aceptan hasta 2 decimales.

@@ -1,0 +1,9 @@
+node_modules
+.next
+.source
+next-env.d.ts
+*.tsbuildinfo
+.env*
+!.env.example
+.openapi
+content/docs/*/api

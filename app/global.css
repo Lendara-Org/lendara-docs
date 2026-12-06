@@ -1,0 +1,109 @@
+@import "tailwindcss";
+@import "fumadocs-ui/css/neutral.css";
+@import "fumadocs-ui/css/preset.css";
+@import "fumadocs-openapi/css/preset.css";
+@import "./design-tokens.css";
+
+/* Lendara brand (same tokens as Shield and Ramp). Light mode only. */
+/* Tokenización has no token in Shield's file yet (Penpot: "Tinta media"). */
+:root {
+  --color-product-tokenizacion: #2D4866;
+  color-scheme: light;
+  --fd-layout-width: 1440px;
+}
+
+@theme {
+  --color-ink: var(--color-text-primary);
+  --color-paper: var(--color-surface-subtle);
+  --color-gray: var(--color-text-secondary);
+  --color-crimson: var(--color-brand-primary);
+  --color-surface: var(--color-surface-primary);
+  --color-line: var(--color-border-default);
+  --color-action: var(--color-action-primary);
+
+  /* Fumadocs UI, mapped to the brand. Primary is the product accent, set below. */
+  --color-fd-background: #ffffff;
+  --color-fd-foreground: #20344d;
+  --color-fd-muted: #f5f8fc;
+  --color-fd-muted-foreground: #51647a;
+  --color-fd-popover: #ffffff;
+  --color-fd-popover-foreground: #20344d;
+  --color-fd-card: #ffffff;
+  --color-fd-card-foreground: #20344d;
+  --color-fd-border: #d9e2ec;
+  --color-fd-primary: #c21852;
+  --color-fd-primary-foreground: #ffffff;
+  --color-fd-secondary: #f5f8fc;
+  --color-fd-secondary-foreground: #20344d;
+  --color-fd-accent: #eaf0f8;
+  --color-fd-accent-foreground: #20344d;
+  --color-fd-ring: #20344d;
+
+  --ease-standard: cubic-bezier(0.4, 0, 0.2, 1);
+  --default-transition-duration: 200ms;
+  --default-transition-timing-function: var(--ease-standard);
+}
+
+@theme inline {
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, monospace;
+  --font-display: var(--font-sora), var(--font-inter), sans-serif;
+}
+
+/*
+ * Product accents (Penpot "Docs · Escritorio" → Selector de producto): every docs page
+ * renders <span data-product> so the active link, the sidebar mark and the tabs take the
+ * product's color with no client JavaScript. Ramp vino, Shield crimson.
+ */
+:root:has([data-product="ramp"]) {
+  --color-fd-primary: var(--color-product-ramp);
+}
+:root:has([data-product="shield"]) {
+  /* Shield's marks are crimson; #C21852 is the AA-safe crimson for text. */
+  --color-fd-primary: var(--color-action-primary);
+}
+
+@layer base {
+  body {
+    @apply font-sans antialiased;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-sora), ui-sans-serif, sans-serif;
+    letter-spacing: -0.02em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+/* Code: ink panel like Ramp's docs and the Penpot "Docs / Código" component. */
+.prose :where(figure[data-rehype-pretty-code-figure], .fd-codeblock) {
+  border-radius: 12px;
+}
+
+/* --- Home: one animated moment on load, and only when motion is welcome. --- */
+.home-scene {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 8% 0%, #a6184826, transparent 55%),
+    radial-gradient(ellipse at 92% 10%, #ffb36b33, transparent 50%),
+    radial-gradient(ellipse at 50% 100%, #e2236614, transparent 60%),
+    linear-gradient(180deg, #fff8f2, #ffffff 70%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rise {
+    animation: rise 480ms var(--ease-standard) both;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+  }
+}

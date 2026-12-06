@@ -1,0 +1,21 @@
+{
+  "title": "Shield",
+  "description": "Pagos privados con auditoría",
+  "root": true,
+  "pages": [
+    "---Empezar---",
+    "index",
+    "run-locally",
+    "testnet-verification",
+    "---Conceptos---",
+    "technical-architecture",
+    "threat-model",
+    "---Referencia---",
+    "shield-protocol",
+    "...api",
+    "---Recursos---",
+    "scenarios",
+    "test-plan",
+    "roadmap"
+  ]
+}

@@ -1,0 +1,26 @@
+---
+title: Sandbox and production
+description: What the sandbox simulates and how the real product would work.
+---
+
+## Test USDC
+
+The sandbox issues its own test asset called `USDC`. On Stellar an asset is identified by its **code and issuer**, so this isn't Circle's USDC (neither testnet nor mainnet) and it has no value.
+
+| Field | Value |
+| --- | --- |
+| Code | `USDC` |
+| Issuer | `GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5` |
+| Network | Stellar testnet |
+
+To receive it, the account needs a trustline to this exact issuer: see [Before you start](./before-you-start.mdx). You can check the asset on [Stellar Expert](https://stellar.expert/explorer/testnet/asset/USDC-GBVIQ7QVTTJ4NLFTYYFPEKWYJWAMKDAOFYSR52ZGWJFSGTSVOO5H47B5).
+
+## What is simulated
+
+- **Fiat payments.** No bank or card network is involved: the test card decides the outcome.
+- **Rates and fee.** They are fixed and fictitious.
+- **KYC.** Simulated with the identity-rejected test card.
+
+## In production
+
+Lendara **would not issue USDC**: only Circle does. Lendara would receive local currency through local payment rails and deliver Circle USDC from its own inventory, charging a fee. That requires licenses and real KYC, which are out of the sandbox's scope.

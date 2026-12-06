@@ -1,0 +1,20 @@
+{
+  "title": "Ramp",
+  "description": "Moneda local a USDC",
+  "root": true,
+  "pages": [
+    "---Empezar---",
+    "index",
+    "before-you-start",
+    "quickstart",
+    "test-cards",
+    "---Guías---",
+    "widget",
+    "wallets",
+    "---Referencia---",
+    "sdk",
+    "...api",
+    "---Conceptos---",
+    "sandbox"
+  ]
+}
