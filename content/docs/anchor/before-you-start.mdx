@@ -3,7 +3,7 @@ title: Antes de empezar
 description: Lo único que suele fallar la primera vez es la trustline. Resuélvelo antes del primer depósito.
 ---
 
-Ramp entrega USDC a una cuenta de Stellar. Para recibirlo, esa cuenta tiene que **existir en testnet** y **aceptar el USDC de prueba de Lendara** (una *trustline*).
+Anchor entrega USDC a una cuenta de Stellar. Para recibirlo, esa cuenta tiene que **existir en testnet** y **aceptar el USDC de prueba de Lendara** (una *trustline*).
 
 <Callout type="warn" title="Hay muchos USDC en testnet">
 Cada emisor es un activo distinto. La trustline tiene que ser al emisor de Lendara exacto; una trustline a otro USDC no sirve.
@@ -37,5 +37,5 @@ Sigue el [inicio rápido](./quickstart.mdx).
 </Steps>
 
 <Callout title="¿Te olvidaste de la trustline?">
-El depósito no se pierde: queda en `pending_trust` y Ramp reintenta durante una hora. Si agregas la trustline en ese tiempo, el envío sigue solo.
+El depósito no se pierde: queda en `pending_trust` y Anchor reintenta durante una hora. Si agregas la trustline en ese tiempo, el envío sigue solo.
 </Callout>

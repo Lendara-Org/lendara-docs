@@ -3,7 +3,7 @@ import { uiTranslations } from "fumadocs-ui/i18n";
 import type { BaseLayoutProps } from "fumadocs-ui/layouts/shared";
 import { Isotipo } from "@/components/isotipo";
 import { i18n, type Lang } from "./i18n";
-import { RAMP_DASHBOARD_URL, REPO_URL, SHIELD_APP_URL } from "./site";
+import { ANCHOR_DASHBOARD_URL, REPO_URL, SHIELD_APP_URL } from "./site";
 
 export const translations = i18n
   .translations()
@@ -88,8 +88,8 @@ export const translations = i18n
   });
 
 const COPY = {
-  es: { ramp: "Dashboard de Ramp", shield: "App de Shield" },
-  en: { ramp: "Ramp dashboard", shield: "Shield app" },
+  es: { anchor: "Dashboard de Anchor", shield: "App de Shield" },
+  en: { anchor: "Anchor dashboard", shield: "Shield app" },
 } satisfies Record<Lang, Record<string, string>>;
 
 /** The Lendara product header, with "Docs" as the product (Penpot "Docs · Escritorio"). */
@@ -110,7 +110,7 @@ export function baseOptions(lang: Lang): BaseLayoutProps {
     themeSwitch: { enabled: false },
     githubUrl: REPO_URL,
     links: [
-      { text: COPY[lang].ramp, url: RAMP_DASHBOARD_URL, external: true },
+      { text: COPY[lang].anchor, url: ANCHOR_DASHBOARD_URL, external: true },
       { text: COPY[lang].shield, url: SHIELD_APP_URL, external: true },
     ],
   };

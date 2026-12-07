@@ -24,8 +24,8 @@ any status → error
 | --- | --- |
 | `incomplete` | Session created; the user hasn't confirmed the amount. |
 | `pending_user_transfer_start` | Amount confirmed; waiting for the (simulated) payment. |
-| `pending_anchor` | Payment received; Ramp prepares the USDC transfer. |
-| `pending_trust` | The account doesn't accept USDC yet. Ramp retries for one hour. |
+| `pending_anchor` | Payment received; Anchor prepares the USDC transfer. |
+| `pending_trust` | The account doesn't accept USDC yet. Anchor retries for one hour. |
 | `pending_stellar` | USDC transaction sent to Stellar. |
 | `completed` | USDC delivered; `stellar_transaction_id` has the hash. |
 | `expired` | The payment never arrived. |

@@ -21,7 +21,7 @@ const COPY = {
     agents: ["Para agentes de IA", "llms.txt y cada página en Markdown, para trabajar con tu asistente.", "Abrir llms.txt"],
     edit: ["Mejora estas docs", "Cada página es un archivo MDX en GitHub. Abre un PR con lo que falta.", "Ver en GitHub"],
     products: [
-      { name: "Lendara Ramp", accent: "var(--color-product-ramp)", phrase: "Moneda local a USDC, dentro de tu app.", links: [["Inicio rápido", "ramp/quickstart"], ["Antes de empezar", "ramp/before-you-start"], ["Tarjetas de prueba", "ramp/test-cards"]], cta: ["Empezar con Ramp", "ramp"] },
+      { name: "Lendara Anchor", accent: "var(--color-product-anchor)", phrase: "Moneda local a USDC, dentro de tu app.", links: [["Inicio rápido", "anchor/quickstart"], ["Antes de empezar", "anchor/before-you-start"], ["Tarjetas de prueba", "anchor/test-cards"]], cta: ["Empezar con Anchor", "anchor"] },
       { name: "Lendara Shield", accent: "var(--color-brand-primary)", phrase: "Pagos privados, con auditoría cuando hace falta.", links: [["Arquitectura técnica", "shield/technical-architecture"], ["Ejecutar localmente", "shield/run-locally"], ["Modelo de amenazas", "shield/threat-model"]], cta: ["Empezar con Shield", "shield"] },
       { name: "Lendara Tokenización", accent: "var(--color-product-tokenizacion)", phrase: "Abre tu negocio a inversores.", links: [], cta: null },
     ] satisfies ProductCard[],
@@ -35,7 +35,7 @@ const COPY = {
     agents: ["For AI agents", "llms.txt and every page as Markdown, to work with your assistant.", "Open llms.txt"],
     edit: ["Improve these docs", "Every page is an MDX file on GitHub. Open a PR with what's missing.", "View on GitHub"],
     products: [
-      { name: "Lendara Ramp", accent: "var(--color-product-ramp)", phrase: "Local currency to USDC, inside your app.", links: [["Quickstart", "ramp/quickstart"], ["Before you start", "ramp/before-you-start"], ["Test cards", "ramp/test-cards"]], cta: ["Start with Ramp", "ramp"] },
+      { name: "Lendara Anchor", accent: "var(--color-product-anchor)", phrase: "Local currency to USDC, inside your app.", links: [["Quickstart", "anchor/quickstart"], ["Before you start", "anchor/before-you-start"], ["Test cards", "anchor/test-cards"]], cta: ["Start with Anchor", "anchor"] },
       { name: "Lendara Shield", accent: "var(--color-brand-primary)", phrase: "Private payments, with audit when needed.", links: [["Technical architecture", "shield/technical-architecture"], ["Run locally", "shield/run-locally"], ["Threat model", "shield/threat-model"]], cta: ["Start with Shield", "shield"] },
       { name: "Lendara Tokenización", accent: "var(--color-product-tokenizacion)", phrase: "Open your business to investors.", links: [], cta: null },
     ] satisfies ProductCard[],

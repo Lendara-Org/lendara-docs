@@ -4,7 +4,7 @@ import { i18n } from "./i18n";
 import { openapi } from "./openapi";
 import { apiPageText } from "./openapi-text";
 
-// The site is only docs, so pages hang from the root: /es/ramp/quickstart.
+// The site is only docs, so pages hang from the root: /es/anchor/quickstart.
 export const source = loader({
   i18n,
   baseUrl: "/",
@@ -14,7 +14,7 @@ export const source = loader({
 
 /**
  * Files for agents: /llms.txt, /llms-full.txt and a .md file per page
- * (/es/ramp/quickstart.md). Each product is a section with its own llms-full.txt.
+ * (/es/anchor/quickstart.md). Each product is a section with its own llms-full.txt.
  */
 export const docsLlms = llms(source, {
   renderPage: async (page) => {

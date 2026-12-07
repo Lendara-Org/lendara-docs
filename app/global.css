@@ -4,7 +4,7 @@
 @import "fumadocs-openapi/css/preset.css";
 @import "./design-tokens.css";
 
-/* Lendara brand (same tokens as Shield and Ramp). Light mode only. */
+/* Lendara brand (same tokens as Shield and Anchor). Light mode only. */
 /* Tokenización has no token in Shield's file yet (Penpot: "Tinta media"). */
 :root {
   --color-product-tokenizacion: #2D4866;
@@ -53,10 +53,10 @@
 /*
  * Product accents (Penpot "Docs · Escritorio" → Selector de producto): every docs page
  * renders <span data-product> so the active link, the sidebar mark and the tabs take the
- * product's color with no client JavaScript. Ramp vino, Shield crimson.
+ * product's color with no client JavaScript. Anchor vino, Shield crimson.
  */
-:root:has([data-product="ramp"]) {
-  --color-fd-primary: var(--color-product-ramp);
+:root:has([data-product="anchor"]) {
+  --color-fd-primary: var(--color-product-anchor);
 }
 :root:has([data-product="shield"]) {
   /* Shield's marks are crimson; #C21852 is the AA-safe crimson for text. */
@@ -77,7 +77,7 @@
   }
 }
 
-/* Code: ink panel like Ramp's docs and the Penpot "Docs / Código" component. */
+/* Code: ink panel like Anchor's docs and the Penpot "Docs / Código" component. */
 .prose :where(figure[data-rehype-pretty-code-figure], .fd-codeblock) {
   border-radius: 12px;
 }

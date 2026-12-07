@@ -1,6 +1,6 @@
 # Lendara Docs
 
-Documentation for every Lendara product in one place: **Ramp** (local currency to USDC) and **Shield** (private
+Documentation for every Lendara product in one place: **Anchor** (local currency to USDC) and **Shield** (private
 payments with audit). Spanish and English. Everything runs on Stellar testnet.
 
 Built with [Fumadocs](https://fumadocs.dev) on Next.js 16, styled with the Lendara brand tokens.
@@ -40,5 +40,5 @@ before `dev`, `build` and `typecheck`. To update it, copy the product's new `ope
 
 - `/llms.txt`: index of every page, per language (`/en/llms.txt`).
 - `/llms-full.txt` and `/<lang>/<product>/llms-full.txt`: full text.
-- `<page>.md`: any page as Markdown (`/en/ramp/quickstart.md`), also served when a client sends
+- `<page>.md`: any page as Markdown (`/en/anchor/quickstart.md`), also served when a client sends
   `Accept: text/markdown`.

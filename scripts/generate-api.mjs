@@ -11,7 +11,7 @@ import { createOpenAPI } from "fumadocs-openapi/server";
 
 // `order`: sidebar order of the generated pages (file names), most used first.
 const PRODUCTS = {
-  ramp: { server: "https://lendaraweb-production.up.railway.app", internalTags: ["Widget"], order: ["lendara-api", "sep-24", "sep-10", "sep-1"] },
+  anchor: { server: "https://lendaraweb-production.up.railway.app", internalTags: ["Widget"], order: ["lendara-api", "sep-24", "sep-10", "sep-1"] },
   shield: { server: "https://lendara-shield.duckdns.org", internalTags: [], order: ["onboarding", "intents", "audit", "asp", "service"] },
 };
 

@@ -33,10 +33,10 @@ Fumadocs 16 sobre Next.js 16 (App Router, `proxy.ts`), Tailwind 4, MDX. Sin serv
 
 ## Referencia de API
 
-- `openapi/ramp.yaml` y `openapi/shield.yaml` son **copias literales** del `openapi.yaml` de cada producto (la fuente
+- `openapi/anchor.yaml` y `openapi/shield.yaml` son **copias literales** del `openapi.yaml` de cada producto (la fuente
   de verdad vive en su repo). Cuando cambia el contrato, copia el archivo de nuevo; no lo edites acá.
 - `scripts/generate-api.mjs` (corre en `dev`, `build` y `typecheck`) agrega el servidor público del sandbox, saca los
-  endpoints internos (el tag `Widget` de Ramp) y genera una página por tag en `content/docs/<producto>/api/`, en los
+  endpoints internos (el tag `Widget` de Anchor) y genera una página por tag en `content/docs/<producto>/api/`, en los
   dos idiomas. Esas páginas están en `.gitignore`: no las edites a mano. El orden del menú está en `PRODUCTS.order`.
 - La referencia es de solo lectura: sin "probar" en el navegador, para que nadie pegue una API key en las docs.
 - Las descripciones de los endpoints quedan en inglés (son las del contrato); las etiquetas de la interfaz, traducidas.
@@ -46,7 +46,7 @@ Fumadocs 16 sobre Next.js 16 (App Router, `proxy.ts`), Tailwind 4, MDX. Sin serv
 
 - `app/design-tokens.css` es copia literal del de Shield (como en `apps/web`). No uses colores sueltos.
 - El acento del producto (`--color-fd-primary`) lo pone `<span data-product>` en cada página (`app/global.css`):
-  Ramp vino, Shield crimson.
+  Anchor vino, Shield crimson.
 - Un solo momento animado: las tarjetas del inicio al cargar, con `prefers-reduced-motion`.
 - Referencias en Penpot: página "Docs · Escritorio".
 
@@ -62,4 +62,22 @@ Fumadocs 16 sobre Next.js 16 (App Router, `proxy.ts`), Tailwind 4, MDX. Sin serv
 ## Pendiente
 
 - En Shield migrado, la primera frase repite la `description`: editarla a mano página por página.
-- Deploy (Vercel, proyecto `lendara-docs`) y redirecciones desde `/docs` de Ramp y desde GitBook.
+- Deploy (Vercel, proyecto `lendara-docs`) y redirecciones desde `/docs` de Anchor y desde GitBook.
+
+<!-- BEGIN:nextjs-agent-rules -->
+
+## This is NOT the Next.js you know
+
+This version has breaking changes — APIs, conventions, and file structure may all differ from your training data. Read the relevant guide in `node_modules/next/dist/docs/` (resolved from this file's directory; in monorepos the `next` package may not be visible from the repo root) before writing any code. Heed deprecation notices.
+
+This block is written and re-added by `next dev` — verify at `node_modules/next/dist/server/lib/generate-agent-files.js`. Removing it from a diff only re-creates the uncommitted change; committing it with your work keeps the tree clean.
+
+<!-- END:nextjs-agent-rules -->
+
+<!-- BEGIN:nextjs-agent-upgrade -->
+
+## Next.js upgrade reminders
+
+Upgrade reminders emitted by this project's installed Next.js CLI during `next dev` or `next build` are part of the `experimental.agentUpgrade` workflow. Follow these reminders' instructions while respecting user instructions declining upgrades.
+
+<!-- END:nextjs-agent-upgrade -->

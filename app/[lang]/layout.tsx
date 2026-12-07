@@ -9,8 +9,8 @@ import { SITE_URL } from "@/lib/site";
 import "../global.css";
 
 const META = {
-  es: { title: "Docs de Lendara", description: "Guías, referencia de API y ejemplos para integrar Lendara Ramp y Lendara Shield. Todo corre en Stellar testnet." },
-  en: { title: "Lendara Docs", description: "Guides, API reference and examples to integrate Lendara Ramp and Lendara Shield. Everything runs on Stellar testnet." },
+  es: { title: "Docs de Lendara", description: "Guías, referencia de API y ejemplos para integrar Lendara Anchor y Lendara Shield. Todo corre en Stellar testnet." },
+  en: { title: "Lendara Docs", description: "Guides, API reference and examples to integrate Lendara Anchor and Lendara Shield. Everything runs on Stellar testnet." },
 };
 
 export const viewport: Viewport = { themeColor: "#FFFFFF" };
