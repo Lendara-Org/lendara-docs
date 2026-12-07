@@ -82,20 +82,33 @@
   border-radius: 12px;
 }
 
-/* --- Home: one animated moment on load, and only when motion is welcome. --- */
+/* --- Home: the hero mesh drifts (like Shield's `.payment-mesh`) and the cards rise on
+   load, both only when motion is welcome. --- */
 .home-scene {
   position: absolute;
-  inset: 0;
+  inset: -10%;
   z-index: -1;
-  overflow: hidden;
   background:
     radial-gradient(ellipse at 8% 0%, #a6184826, transparent 55%),
     radial-gradient(ellipse at 92% 10%, #ffb36b33, transparent 50%),
     radial-gradient(ellipse at 50% 100%, #e2236614, transparent 60%),
     linear-gradient(180deg, #fff8f2, #ffffff 70%);
+  background-size: 160% 160%;
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .home-scene {
+    animation: mesh-drift 22s ease-in-out infinite;
+  }
+  @keyframes mesh-drift {
+    0%,
+    100% {
+      background-position: 0% 0%;
+    }
+    50% {
+      background-position: 100% 30%;
+    }
+  }
   .rise {
     animation: rise 480ms var(--ease-standard) both;
     animation-delay: calc(var(--i, 0) * 70ms);
@@ -106,4 +119,43 @@
       transform: translateY(8px);
     }
   }
+}
+
+/* Product card visuals (Anchor: vino + damasco; Shield: crimson + orange, its real
+   brand duo — the two must not share a hue or they read as the same product).
+   Tokenización gets its own muted tone; everything else on that card stays gray. */
+.docs-card-visual--anchor {
+  background:
+    radial-gradient(ellipse at 0% 0%, #a6184878, transparent 65%),
+    radial-gradient(ellipse at 100% 100%, #ffb36ba8, transparent 70%),
+    linear-gradient(140deg, var(--color-brand-soft), var(--color-product-anchor-soft));
+}
+.docs-card-visual--shield {
+  background:
+    radial-gradient(ellipse at 100% 0%, #e2236678, transparent 65%),
+    radial-gradient(ellipse at 0% 100%, #ff8a3db3, transparent 70%),
+    linear-gradient(140deg, var(--color-brand-soft), var(--color-surface-code));
+}
+.docs-card-visual--soon {
+  background: radial-gradient(ellipse at 50% 100%, #2d486622, transparent 70%), var(--color-surface-subtle);
+}
+
+/* "Connect your AI assistant" card and its terminal-style example. */
+.docs-ai-card {
+  background: linear-gradient(135deg, var(--color-brand-soft), var(--color-product-anchor-soft) 55%, var(--color-surface-code));
+}
+.docs-ai-example {
+  background: var(--color-text-primary);
+  box-shadow: 0 20px 48px rgba(32, 52, 77, 0.18);
+}
+
+/* Full-bleed banner, Shield's own recipe (`apps/web/src/app/globals.css`). */
+.docs-developer-banner {
+  margin-inline: calc(50% - 50vw);
+  padding: 48px max(20px, calc((100vw - 1440px) / 2)) 64px;
+  background:
+    linear-gradient(to bottom, transparent 45%, #ffffff 100%),
+    radial-gradient(ellipse at 0% 60%, #e2236633, transparent 65%),
+    radial-gradient(ellipse at 100% 0%, #ff8a3d40, transparent 65%),
+    var(--color-brand-soft);
 }

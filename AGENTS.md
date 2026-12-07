@@ -47,7 +47,8 @@ Fumadocs 16 sobre Next.js 16 (App Router, `proxy.ts`), Tailwind 4, MDX. Sin serv
 - `app/design-tokens.css` es copia literal del de Shield (como en `apps/web`). No uses colores sueltos.
 - El acento del producto (`--color-fd-primary`) lo pone `<span data-product>` en cada página (`app/global.css`):
   Anchor vino, Shield crimson.
-- Un solo momento animado: las tarjetas del inicio al cargar, con `prefers-reduced-motion`.
+- Dos momentos animados en el inicio, los dos con `prefers-reduced-motion`: las tarjetas al cargar, y el
+  fondo del hero (`.home-scene`), que deriva lento como el `.payment-mesh` de Shield.
 - Referencias en Penpot: página "Docs · Escritorio".
 
 ## Seguridad
